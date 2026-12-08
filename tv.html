@@ -1,65 +1,401 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="gu">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f5f7">
-<title>NWSTV</title>
-<style>
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-main{width:100%;max-width:1000px;margin:0 auto;padding:12px}
-.video-card{width:100%;overflow:hidden;background:#fff;border:1px solid #e4e4e7;border-radius:15px;margin:0 0 14px;box-shadow:0 3px 14px rgba(0,0,0,.055)}
-.player-wrap{position:relative;width:100%;height:0;padding-bottom:56.25%;background:#000}
-.player-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block}
-@media(min-width:720px){
- main{padding:20px}
- .video-card{display:inline-block;vertical-align:top;width:49%;margin-right:1.5%;margin-bottom:18px}
- .video-card:nth-child(2){margin-right:0}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gujarati News Live</title>
+  <style>
+    :root {
+      --bg-page: #f5f5f7;
+      --bg-card: rgba(255, 255, 255, 0.82);
+      --bg-pill: #ffffff;
+      --bg-pill-hover: #ebebf0;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --border-hairline: rgba(0, 0, 0, 0.08);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --live-red: #ff3b30;
+      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.06);
+      --shadow-player: 0 20px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #000000;
+        --bg-card: rgba(28, 28, 30, 0.78);
+        --bg-pill: #1c1c1e;
+        --bg-pill-hover: #2c2c2e;
+        --text-primary: #f5f5f7;
+        --text-secondary: #98989d;
+        --border-hairline: rgba(255, 255, 255, 0.12);
+        --accent: #0a84ff;
+        --accent-hover: #409cff;
+        --live-red: #ff453a;
+        --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.45);
+        --shadow-player: 0 24px 60px rgba(0, 0, 0, 0.65);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Frosted Top Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .navbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--live-red);
+      background: rgba(255, 59, 48, 0.12);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live-red);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-pill);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .refresh-btn:hover {
+      background: var(--bg-pill-hover);
+    }
+
+    .refresh-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Main Content Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    /* Stage Card */
+    .stage-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-player);
+    }
+
+    .player-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .player-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .stream-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 6px 4px;
+    }
+
+    .channel-heading {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+
+    .stream-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 4px 0 0;
+      line-height: 1.4;
+    }
+
+    .sync-time {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* Channel Switcher Section */
+    .channels-section {
+      margin-top: 28px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin: 0 0 12px 4px;
+    }
+
+    .channel-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-pill);
+      color: var(--text-primary);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .pill-btn:hover {
+      background: var(--bg-pill-hover);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 113, 227, 0.28);
+    }
+
+    @media (max-width: 600px) {
+      .navbar-inner { padding: 12px 16px; }
+      .container { padding: 18px 16px 40px; }
+      .stage-card { padding: 12px; border-radius: 20px; }
+      .player-wrapper { border-radius: 12px; }
+      .channel-heading { font-size: 19px; }
+    }
+  </style>
 </head>
 <body>
-<main>
-<div class="video-card"><div class="player-wrap"><div id="player1"></div></div></div>
-<div class="video-card"><div class="player-wrap"><div id="player2"></div></div></div>
-</main>
-<script>
-(function(){
-  var ids=['o09y0PxiLs0','zHO8D5ZL3MM'];
-  var players=[];
-  var apiReady=false;
-  function createPlayers(){
-    if(!apiReady||!window.YT||!YT.Player){return;}
-    var i;
-    for(i=0;i<ids.length;i++){
-      if(players[i]){continue;}
-      players[i]=new YT.Player('player'+(i+1),{
-        videoId:ids[i],
-        playerVars:{playsinline:1,rel:0,modestbranding:1},
-        events:{
-          onStateChange:(function(index){
-            return function(event){
-              if(event.data===YT.PlayerState.PLAYING){
-                var j;
-                for(j=0;j<players.length;j++){
-                  if(j!==index&&players[j]&&players[j].pauseVideo){players[j].pauseVideo();}
-                }
-              }
-            };
-          })(i)
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span>Gujarati News</span>
+        <span class="live-badge"><span class="live-dot"></span> Live</span>
+      </div>
+      <button class="refresh-btn" type="button" onclick="loadLiveChannels()">
+        <span>↻</span>
+        <span>Refresh</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stage-card">
+      <div class="player-wrapper">
+        <iframe
+          id="tv-player"
+          src=""
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="stream-meta">
+        <div>
+          <h1 id="active-channel-name" class="channel-heading">Loading live channels…</h1>
+          <p id="active-stream-title" class="stream-subtitle">Fetching latest broadcasts from your sheet</p>
+        </div>
+        <div id="last-updated" class="sync-time"></div>
+      </div>
+    </section>
+
+    <section class="channels-section">
+      <h2 class="section-label">Channels</h2>
+      <div id="channel-list" class="channel-pills"></div>
+    </section>
+  </main>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTIxcXcTxCMuY4VuBS0PnrO2XhMYqNxVKFGPfj3Ogj_uyPObPpFK6bVKmmmJthjxhsG1ZL3URKqkCBU/pub?gid=1930041830&single=true&output=csv";
+
+    const player = document.getElementById("tv-player");
+    const activeChannelName = document.getElementById("active-channel-name");
+    const activeStreamTitle = document.getElementById("active-stream-title");
+    const channelList = document.getElementById("channel-list");
+    const lastUpdatedEl = document.getElementById("last-updated");
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (ch === '"' && inQuotes && next === '"') {
+          cur += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          row.push(cur.trim());
+          cur = "";
+        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cur.trim());
+          if (row.some(cell => cell !== "")) rows.push(row);
+          row = [];
+          cur = "";
+        } else {
+          cur += ch;
         }
-      });
+      }
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur.trim());
+        if (row.some(cell => cell !== "")) rows.push(row);
+      }
+      return rows;
     }
-  }
-  window.onYouTubeIframeAPIReady=function(){apiReady=true;createPlayers();};
-  var script=document.createElement('script');
-  script.src='https://www.youtube.com/iframe_api';
-  script.async=true;
-  var first=document.getElementsByTagName('script')[0];
-  first.parentNode.insertBefore(script,first);
-})();
-</script>
+
+    function playChannel(channel, btnElement) {
+      player.src = `${channel.embedUrl}?autoplay=1&rel=0`;
+      activeChannelName.textContent = channel.name;
+      activeStreamTitle.textContent = channel.title || "Live Broadcast";
+      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      if (btnElement) btnElement.classList.add("active");
+    }
+
+    async function loadLiveChannels() {
+      try {
+        const res = await fetch(`${CSV_URL}&t=${Date.now()}`);
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        const channels = rows.slice(1)
+          .map(r => ({
+            name: r[0] || "",
+            active: (r[2] || "").toUpperCase() === "TRUE",
+            videoId: r[3] || "",
+            embedUrl: r[4] || (r[3] ? `https://www.youtube.com/embed/${r[3]}` : ""),
+            title: r[5] || "",
+            status: (r[6] || "").toLowerCase(),
+            updatedAt: r[7] || ""
+          }))
+          .filter(ch => ch.active && ch.status === "live" && ch.embedUrl);
+
+        if (channels.length === 0) {
+          activeChannelName.textContent = "No Live Streams Right Now";
+          activeStreamTitle.textContent = "Check back shortly or tap Refresh to check again.";
+          channelList.innerHTML = "";
+          return;
+        }
+
+        channelList.innerHTML = "";
+        channels.forEach((ch, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill-btn";
+          btn.textContent = ch.name;
+          btn.onclick = () => playChannel(ch, btn);
+          channelList.appendChild(btn);
+
+          if (idx === 0) playChannel(ch, btn);
+        });
+
+        if (channels[0].updatedAt) {
+          lastUpdatedEl.textContent = `Updated ${channels[0].updatedAt}`;
+        }
+      } catch (err) {
+        activeChannelName.textContent = "Unable to Load Streams";
+        activeStreamTitle.textContent = "Please check your connection and try refreshing.";
+      }
+    }
+
+    loadLiveChannels();
+  </script>
 </body>
 </html>
