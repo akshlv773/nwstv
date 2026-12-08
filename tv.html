@@ -1,100 +1,84 @@
 <!DOCTYPE html>
-<html lang="gu">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Gujarati News Live</title>
   <style>
     :root {
       --bg-page: #f5f5f7;
-      --bg-card: rgba(255, 255, 255, 0.82);
+      --bg-card: rgba(255, 255, 255, 0.84);
       --bg-pill: #ffffff;
       --bg-pill-hover: #ebebf0;
       --text-primary: #1d1d1f;
       --text-secondary: #6e6e73;
       --border-hairline: rgba(0, 0, 0, 0.08);
       --accent: #0071e3;
-      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.12);
       --live-red: #ff3b30;
-      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.06);
-      --shadow-player: 0 20px 50px rgba(0, 0, 0, 0.12);
+      --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.05);
+      --shadow-player: 0 20px 50px rgba(0, 0, 0, 0.1);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
         --bg-page: #000000;
-        --bg-card: rgba(28, 28, 30, 0.78);
+        --bg-card: rgba(28, 28, 30, 0.82);
         --bg-pill: #1c1c1e;
         --bg-pill-hover: #2c2c2e;
         --text-primary: #f5f5f7;
         --text-secondary: #98989d;
         --border-hairline: rgba(255, 255, 255, 0.12);
         --accent: #0a84ff;
-        --accent-hover: #409cff;
+        --accent-soft: rgba(10, 132, 255, 0.18);
         --live-red: #ff453a;
-        --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.45);
+        --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.45);
         --shadow-player: 0 24px 60px rgba(0, 0, 0, 0.65);
       }
     }
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
     body {
       margin: 0;
-      padding: 0;
       min-height: 100vh;
-      background-color: var(--bg-page);
+      background: var(--bg-page);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
     }
 
-    /* Frosted Top Navigation Bar */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 20;
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      background-color: var(--bg-card);
-      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      border-bottom: 0.5px solid var(--border-hairline);
     }
 
     .navbar-inner {
-      max-width: 1040px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 14px 24px;
+      height: 52px;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 18px;
+      gap: 8px;
+      font-size: 16px;
       font-weight: 600;
       letter-spacing: -0.02em;
-    }
-
-    .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--live-red);
-      background: rgba(255, 59, 48, 0.12);
     }
 
     .live-dot {
@@ -110,44 +94,33 @@
       50% { opacity: 0.4; transform: scale(0.85); }
     }
 
-    .refresh-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
+    .pill-action {
+      padding: 6px 13px;
       border-radius: 999px;
-      border: 1px solid var(--border-hairline);
+      border: 0.5px solid var(--border-hairline);
       background: var(--bg-pill);
       color: var(--text-primary);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
+      text-decoration: none;
       cursor: pointer;
       transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
-    .refresh-btn:hover {
-      background: var(--bg-pill-hover);
-    }
+    .pill-action:hover { background: var(--bg-pill-hover); }
+    .pill-action:active { transform: scale(0.96); }
 
-    .refresh-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Main Content Container */
     .container {
-      max-width: 1040px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 28px 24px 56px;
+      padding: 24px 20px 48px;
     }
 
-    /* Stage Card */
     .stage-card {
       background: var(--bg-card);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-hairline);
-      border-radius: 24px;
-      padding: 18px;
+      border: 0.5px solid var(--border-hairline);
+      border-radius: 22px;
+      padding: 14px;
       box-shadow: var(--shadow-player);
     }
 
@@ -155,9 +128,9 @@
       position: relative;
       width: 100%;
       padding-bottom: 56.25%;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      background: #000000;
+      background: #000;
     }
 
     .player-wrapper iframe {
@@ -170,25 +143,32 @@
 
     .stream-meta {
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 6px 4px;
+      padding: 12px 4px 2px;
     }
 
     .channel-heading {
-      font-size: 22px;
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.015em;
       margin: 0;
     }
 
     .stream-subtitle {
-      font-size: 14px;
+      font-size: 12px;
       color: var(--text-secondary);
-      margin: 4px 0 0;
-      line-height: 1.4;
+      margin-top: 3px;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .sync-time {
@@ -197,21 +177,41 @@
       white-space: nowrap;
     }
 
-    /* Channel Switcher Section */
-    .channels-section {
-      margin-top: 28px;
+    .stream-switcher {
+      margin-top: 12px;
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .section-label {
-      font-size: 13px;
+    .stream-option-btn {
+      appearance: none;
+      border: 0.5px solid var(--border-hairline);
+      background: var(--bg-pill);
+      color: var(--text-primary);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stream-option-btn:hover { background: var(--bg-pill-hover); }
+
+    .stream-option-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      margin: 0 0 12px 4px;
     }
 
     .channel-pills {
+      margin-top: 18px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
@@ -219,7 +219,7 @@
 
     .pill-btn {
       appearance: none;
-      border: 1px solid var(--border-hairline);
+      border: 0.5px solid var(--border-hairline);
       background: var(--bg-pill);
       color: var(--text-primary);
       padding: 10px 18px;
@@ -229,31 +229,33 @@
       letter-spacing: -0.01em;
       cursor: pointer;
       box-shadow: var(--shadow-soft);
-      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
-    .pill-btn:hover {
-      background: var(--bg-pill-hover);
-      transform: translateY(-1px);
-    }
-
-    .pill-btn:active {
-      transform: scale(0.97);
-    }
+    .pill-btn:hover { background: var(--bg-pill-hover); }
+    .pill-btn:active { transform: scale(0.96); }
 
     .pill-btn.active {
       background: var(--accent);
       border-color: var(--accent);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(0, 113, 227, 0.28);
     }
 
     @media (max-width: 600px) {
-      .navbar-inner { padding: 12px 16px; }
-      .container { padding: 18px 16px 40px; }
-      .stage-card { padding: 12px; border-radius: 20px; }
+      .navbar-inner { padding: 0 16px; }
+      .container { padding: 14px 14px 36px; }
+      .stage-card { padding: 8px; border-radius: 18px; }
       .player-wrapper { border-radius: 12px; }
-      .channel-heading { font-size: 19px; }
+      .stream-meta { flex-direction: column; gap: 8px; }
+      .channel-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .channel-pills::-webkit-scrollbar { display: none; }
+      .pill-btn { flex-shrink: 0; }
     }
   </style>
 </head>
@@ -261,13 +263,10 @@
   <header class="navbar">
     <div class="navbar-inner">
       <div class="brand">
+        <span class="live-dot"></span>
         <span>Gujarati News</span>
-        <span class="live-badge"><span class="live-dot"></span> Live</span>
       </div>
-      <button class="refresh-btn" type="button" onclick="loadLiveChannels()">
-        <span>↻</span>
-        <span>Refresh</span>
-      </button>
+      <button class="pill-action" type="button" onclick="loadLiveChannels()">Refresh</button>
     </div>
   </header>
 
@@ -284,17 +283,19 @@
 
       <div class="stream-meta">
         <div>
-          <h1 id="active-channel-name" class="channel-heading">Loading live channels…</h1>
-          <p id="active-stream-title" class="stream-subtitle">Fetching latest broadcasts from your sheet</p>
+          <h1 id="active-channel-name" class="channel-heading">Loading…</h1>
+          <div id="active-stream-title" class="stream-subtitle"></div>
         </div>
-        <div id="last-updated" class="sync-time"></div>
+        <div class="meta-right">
+          <a id="yt-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="pill-action" style="display:none;">YouTube ↗</a>
+          <div id="last-updated" class="sync-time"></div>
+        </div>
       </div>
+
+      <div id="stream-switcher" class="stream-switcher" aria-label="Available live streams"></div>
     </section>
 
-    <section class="channels-section">
-      <h2 class="section-label">Channels</h2>
-      <div id="channel-list" class="channel-pills"></div>
-    </section>
+    <nav id="channel-list" class="channel-pills" aria-label="Channels"></nav>
   </main>
 
   <script>
@@ -303,8 +304,10 @@
     const player = document.getElementById("tv-player");
     const activeChannelName = document.getElementById("active-channel-name");
     const activeStreamTitle = document.getElementById("active-stream-title");
+    const streamSwitcher = document.getElementById("stream-switcher");
     const channelList = document.getElementById("channel-list");
     const lastUpdatedEl = document.getElementById("last-updated");
+    const ytFallbackLink = document.getElementById("yt-fallback-link");
 
     function parseCSV(text) {
       const rows = [];
@@ -341,12 +344,82 @@
       return rows;
     }
 
+    function parseStreamOptions(channel) {
+      const options = [];
+      if (channel.videoId) {
+        options.push({
+          title: channel.streamTitle || `${channel.name} Live`,
+          videoId: channel.videoId,
+          embedUrl: channel.embedUrl || `https://www.youtube.com/embed/${channel.videoId}`
+        });
+      }
+
+      if (channel.altRaw) {
+        channel.altRaw.split(" ## ").forEach(entry => {
+          const parts = entry.split("||");
+          const vid = (parts[1] || "").trim();
+          const title = (parts[0] || `${channel.name} Live`).trim();
+          if (vid && !options.some(o => o.videoId === vid)) {
+            options.push({
+              title,
+              videoId: vid,
+              embedUrl: `https://www.youtube.com/embed/${vid}`
+            });
+          }
+        });
+      }
+
+      return options;
+    }
+
+    function playStreamOption(channelName, streamOpt, optionBtn) {
+      player.src = `${streamOpt.embedUrl}?autoplay=1&mute=1&playsinline=1&rel=0`;
+      activeChannelName.textContent = channelName;
+      activeStreamTitle.textContent = streamOpt.title;
+      ytFallbackLink.href = `https://www.youtube.com/watch?v=${streamOpt.videoId}`;
+      ytFallbackLink.style.display = "inline-block";
+
+      streamSwitcher.querySelectorAll(".stream-option-btn").forEach(b => b.classList.remove("active"));
+      if (optionBtn) optionBtn.classList.add("active");
+    }
+
+    function renderStreamSwitcher(channel) {
+      const options = parseStreamOptions(channel);
+      streamSwitcher.innerHTML = "";
+
+      if (options.length === 0) {
+        streamSwitcher.style.display = "none";
+        activeStreamTitle.textContent = "";
+        ytFallbackLink.style.display = "none";
+        return;
+      }
+
+      streamSwitcher.style.display = options.length > 1 ? "flex" : "none";
+
+      let firstBtn = null;
+      options.forEach((opt, idx) => {
+        const optBtn = document.createElement("button");
+        optBtn.type = "button";
+        optBtn.className = "stream-option-btn";
+        optBtn.textContent = idx === 0 ? `Top: ${opt.title}` : `Stream ${idx + 1}: ${opt.title}`;
+        optBtn.title = opt.title;
+        optBtn.onclick = () => playStreamOption(channel.name, opt, optBtn);
+        streamSwitcher.appendChild(optBtn);
+
+        if (idx === 0) firstBtn = optBtn;
+      });
+
+      playStreamOption(channel.name, options[0], firstBtn);
+    }
+
     function playChannel(channel, btnElement) {
-      player.src = `${channel.embedUrl}?autoplay=1&rel=0`;
-      activeChannelName.textContent = channel.name;
-      activeStreamTitle.textContent = channel.title || "Live Broadcast";
+      renderStreamSwitcher(channel);
+
       document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
-      if (btnElement) btnElement.classList.add("active");
+      if (btnElement) {
+        btnElement.classList.add("active");
+        btnElement.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
     }
 
     async function loadLiveChannels() {
@@ -361,20 +434,29 @@
             active: (r[2] || "").toUpperCase() === "TRUE",
             videoId: r[3] || "",
             embedUrl: r[4] || (r[3] ? `https://www.youtube.com/embed/${r[3]}` : ""),
-            title: r[5] || "",
+            streamTitle: r[5] || "",
             status: (r[6] || "").toLowerCase(),
-            updatedAt: r[7] || ""
+            updatedAt: r[7] || "",
+            altRaw: r[8] || ""
           }))
-          .filter(ch => ch.active && ch.status === "live" && ch.embedUrl);
+          .filter(ch => ch.active && ch.status === "live" && (ch.embedUrl || ch.videoId || ch.altRaw));
 
+        // Put ABP Asmita last while preserving the order of all other channels
+        channels.sort((a, b) => {
+          const aIsAbp = /abp/i.test(a.name) ? 1 : 0;
+          const bIsAbp = /abp/i.test(b.name) ? 1 : 0;
+          return aIsAbp - bIsAbp;
+        });
+
+        channelList.innerHTML = "";
         if (channels.length === 0) {
-          activeChannelName.textContent = "No Live Streams Right Now";
-          activeStreamTitle.textContent = "Check back shortly or tap Refresh to check again.";
-          channelList.innerHTML = "";
+          activeChannelName.textContent = "No live streams right now";
+          activeStreamTitle.textContent = "";
+          streamSwitcher.style.display = "none";
+          ytFallbackLink.style.display = "none";
           return;
         }
 
-        channelList.innerHTML = "";
         channels.forEach((ch, idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
@@ -390,8 +472,7 @@
           lastUpdatedEl.textContent = `Updated ${channels[0].updatedAt}`;
         }
       } catch (err) {
-        activeChannelName.textContent = "Unable to Load Streams";
-        activeStreamTitle.textContent = "Please check your connection and try refreshing.";
+        activeChannelName.textContent = "Unable to load streams";
       }
     }
 
