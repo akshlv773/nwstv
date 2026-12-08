@@ -372,9 +372,8 @@
       return options;
     }
 
-    function playStreamOption(channelName, streamOpt, optionBtn, shouldMute = false) {
-      const muteParam = shouldMute ? 1 : 0;
-      player.src = `${streamOpt.embedUrl}?autoplay=1&mute=${muteParam}&playsinline=1&rel=0`;
+    function playStreamOption(channelName, streamOpt, optionBtn) {
+      player.src = `${streamOpt.embedUrl}?autoplay=1&mute=1&playsinline=1&rel=0`;
       activeChannelName.textContent = channelName;
       activeStreamTitle.textContent = streamOpt.title;
       ytFallbackLink.href = `https://www.youtube.com/watch?v=${streamOpt.videoId}`;
@@ -384,7 +383,7 @@
       if (optionBtn) optionBtn.classList.add("active");
     }
 
-    function renderStreamSwitcher(channel, shouldMute = false) {
+    function renderStreamSwitcher(channel) {
       const options = parseStreamOptions(channel);
       streamSwitcher.innerHTML = "";
 
@@ -404,17 +403,17 @@
         optBtn.className = "stream-option-btn";
         optBtn.textContent = idx === 0 ? `Top: ${opt.title}` : `Stream ${idx + 1}: ${opt.title}`;
         optBtn.title = opt.title;
-        optBtn.onclick = () => playStreamOption(channel.name, opt, optBtn, false);
+        optBtn.onclick = () => playStreamOption(channel.name, opt, optBtn);
         streamSwitcher.appendChild(optBtn);
 
         if (idx === 0) firstBtn = optBtn;
       });
 
-      playStreamOption(channel.name, options[0], firstBtn, shouldMute);
+      playStreamOption(channel.name, options[0], firstBtn);
     }
 
-    function playChannel(channel, btnElement, shouldMute = false) {
-      renderStreamSwitcher(channel, shouldMute);
+    function playChannel(channel, btnElement) {
+      renderStreamSwitcher(channel);
 
       document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
       if (btnElement) {
@@ -463,10 +462,10 @@
           btn.type = "button";
           btn.className = "pill-btn";
           btn.textContent = ch.name;
-          btn.onclick = () => playChannel(ch, btn, false);
+          btn.onclick = () => playChannel(ch, btn);
           channelList.appendChild(btn);
 
-          if (idx === 0) playChannel(ch, btn, true);
+          if (idx === 0) playChannel(ch, btn);
         });
 
         if (channels[0].updatedAt) {
