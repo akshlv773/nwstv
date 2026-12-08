@@ -70,6 +70,49 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      margin-left: -6px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, opacity 0.16s ease, transform 0.14s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .back-btn:active {
+      opacity: 0.7;
+      transform: scale(0.94);
+    }
+
+    .back-chevron {
+      font-size: 26px;
+      line-height: 1;
+      font-weight: 400;
+      margin-top: -2px;
     }
 
     .brand {
@@ -79,6 +122,9 @@
       font-size: 16px;
       font-weight: 600;
       letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .live-dot {
@@ -87,6 +133,7 @@
       border-radius: 50%;
       background: var(--live-red);
       animation: pulse 1.8s ease-in-out infinite;
+      flex-shrink: 0;
     }
 
     @keyframes pulse {
@@ -104,6 +151,7 @@
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
+      flex-shrink: 0;
       transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
@@ -271,9 +319,14 @@
 <body>
   <header class="navbar">
     <div class="navbar-inner">
-      <div class="brand">
-        <span class="live-dot"></span>
-        <span>Gujarati News</span>
+      <div class="nav-left">
+        <a id="back-btn" href="https://zarnal.github.io/khetigram/" class="back-btn" aria-label="Back to Khetigram">
+          <span class="back-chevron" aria-hidden="true">‹</span>
+        </a>
+        <div class="brand">
+          <span class="live-dot"></span>
+          <span>Gujarati News</span>
+        </div>
       </div>
       <button class="pill-action" type="button" onclick="loadLiveChannels()">Refresh</button>
     </div>
@@ -313,6 +366,7 @@
 
   <script>
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTIxcXcTxCMuY4VuBS0PnrO2XhMYqNxVKFGPfj3Ogj_uyPObPpFK6bVKmmmJthjxhsG1ZL3URKqkCBU/pub?gid=1930041830&single=true&output=csv";
+    const BACK_URL = "https://zarnal.github.io/khetigram/";
 
     const player = document.getElementById("tv-player");
     const activeChannelName = document.getElementById("active-channel-name");
@@ -321,6 +375,17 @@
     const channelList = document.getElementById("channel-list");
     const lastUpdatedEl = document.getElementById("last-updated");
     const ytFallbackLink = document.getElementById("yt-fallback-link");
+    const backBtn = document.getElementById("back-btn");
+
+    backBtn.addEventListener("click", (e) => {
+      const sameOriginReferrer = document.referrer && document.referrer.startsWith(window.location.origin);
+      if (window.history.length > 1 && sameOriginReferrer) {
+        e.preventDefault();
+        window.history.back();
+      } else {
+        backBtn.href = BACK_URL;
+      }
+    });
 
     function parseCSV(text) {
       const rows = [];
